@@ -1,0 +1,22 @@
+# Never commit private saves or extracted game files.
+inputs/
+saves/
+fixtures/
+private/
+*.zip
+*.ZIP
+*.sav
+*.SAV
+*.dat
+*.DAT
+*.bun
+*.BUN
+*.lzc
+*.LZC
+node_modules/
+compiled.js
+.DS_Store
+
+# Explicitly allow only these two supplied database files in this edition.
+!databases/GLOBALB.BUN
+!databases/GLOBALB.LZC
