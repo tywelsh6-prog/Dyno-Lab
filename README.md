@@ -5,7 +5,7 @@ A browser-based career save editor and dyno tuning utility for Need for Speed: U
 **Version 0.4.2** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
-
+https://tywelsh6-prog.github.io/Dyno-Lab/index.html -- easy to use link
 1. Open the project's GitHub Pages site (once published), or download and open `index.html` in a current version of Chrome or Edge.
 2. Export a backup from your game. Keep an untouched original.
 3. Import the backup ZIP in Dyno Lab. Alternatively, load the career file and matching `GARAGE.DAT`.
