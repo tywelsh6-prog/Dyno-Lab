@@ -13,7 +13,7 @@ for(let s=0;s<c.l.slotCount(w);s++){
   const orig=c.getSetup(w,s,mode), neutral=c.tunePreset(orig,'neutral'), glitched=c.nativeGlitchBoth(m,orig);
   const r=c.maxLegalPowerPreset(m,glitched);
   assert.deepEqual(r.setup.slice(0,23),orig.slice(0,23));
-  assert(c.protectedUpperBands(r.setup));
+  assert(c.protectedUpperBands(r.setup));assert(c.protectedLowBands(r.setup));
   for(const kind of ['ecu','turbo']){
    assert(c.legalCurve(m,r.setup,kind));assert(c.legalPowerCurve(m,r.setup,kind));assert(c.nativeRangeCurve(m,r.setup,kind));
    const pts=m.curve(r.setup,kind), off=c.curveOff(kind);

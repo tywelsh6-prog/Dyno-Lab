@@ -24,7 +24,7 @@ for(const s of r.applied){
   const orig=c.getSetup(source,s,j),after=c.getSetup(r.working,s,j);
   assert.deepEqual(after.slice(0,23),orig.slice(0,23));
   for(const k of ['ecu','turbo'])assert(c.legalPowerCurve(m,after,k));
-  assert(c.protectedUpperBands(after));
+  assert(c.protectedUpperBands(after));assert(c.protectedLowBands(after));
   const peak=m.enginePeaks(after),stock=m.enginePeaks(c.tunePreset(orig,'neutral'));
   assert(peak.peakPower>=stock.peakPower&&peak.peakTorque>=stock.peakTorque);
   const off=c.d.setupOffset(s,j);for(let k=23;k<41;k++)allowed.add(off+k);
@@ -33,7 +33,7 @@ for(const s of r.applied){
 assert(r.working.every((v,i)=>v===source[i]||allowed.has(i)),'only ECU/turbo bytes of applied slots may change');
 const e=c.exportPair(r.working,garage),roundtrip=c.verifyPair(e.career,e.garage);
 for(const s of r.applied)for(let j=0;j<5;j++)assert.deepEqual(c.getSetup(roundtrip,s,j),c.getSetup(r.working,s,j));
-console.log('PASS all occupied slots:',r.applied.length,'cars,',r.profiles,'modes,',r.skipped.length,'skipped; native budgets, protected upper bands, non-decreasing HP and torque, checksums, exact byte isolation.');
+console.log('PASS all occupied slots:',r.applied.length,'cars,',r.profiles,'modes,',r.skipped.length,'skipped; native budgets, protected upper and low donor bands, non-decreasing HP and torque, checksums, exact byte isolation.');
 // Replace one selected car with stock to simulate a car missing tuning upgrades.
 const eligible=r.applied[0],stockSlot=r.applied[1],excluded=r.applied[2];
 const stock=c.replacements.replaceWithStock(source,stockSlot,c.replacements.stockDonors[0].hash);

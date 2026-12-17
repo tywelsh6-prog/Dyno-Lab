@@ -2,7 +2,7 @@
 
 A browser-based career save editor and dyno tuning utility for Need for Speed: Underground 2, including compatible 25-slot web-mod profiles.
 
-**Version 0.4.5** · No installation or account required · All save processing happens locally on your device.
+**Version 0.4.6** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
 
@@ -16,7 +16,7 @@ A browser-based career save editor and dyno tuning utility for Need for Speed: U
 
 - Supports five native garage slots and compatible N2GA v2 25-slot saves.
 - Estimated horsepower and torque graphs; manual ECU and turbo tuning with game-derived bounds.
-- **Max Legal Power** preset for ECU and turbo: searches standard slider adjustments to maximize the average percentage improvement in estimated peak horsepower and peak torque, with equal weighting. Neither peak may fall below the neutral tune. Both ECU and turbo bands 6–9 are protected at or above their neutral byte (100), and native bounds and separate torque budgets are enforced. High-RPM bands are considered first; bars already at their native maximum stay within that limit. If no better legal candidate is found, the neutral tune is retained. Requires both installed tuning upgrades and glitch mode off. For one car, apply to the selected race mode and optionally use Copy ECU + turbo to all 5 modes. In Batch Edit, select owned cars and click **Max Legal Power · all modes** to tune all five race modes independently for each eligible car. Cars missing the required upgrades or a valid model are skipped and listed; no parts are installed automatically. Progress, cancellation and one-step undo are supported. No extended raw-byte option.
+- **Max Legal Power** preset for ECU and turbo: searches standard slider adjustments and paired, budget-balanced torque redistributions for combined estimated peak horsepower and peak torque (equal percentage weighting with an additional small low-RPM donor preference). Neither peak may fall below the neutral tune. Both ECU and turbo bands 6–9 are protected at or above their neutral byte (100), and native bounds and separate torque budgets are enforced. The search starts from neutral and considers donor bars 1–5 in ascending RPM order, favoring removal from the lowest bands. Bars 1–2 may be lowered but never increased above neutral. Unavailable donor headroom is skipped (e.g. turbo bands already at their native minimum), and the direction of paired transfers is always toward a higher RPM. Bars already at their native maximum stay within that limit. Paired transfers are validated against the model’s normal per-band ranges and separate curve budgets, not asserted to reproduce a particular in-game slider sequence. If no better legal candidate is found, the neutral tune is retained. Requires both installed tuning upgrades and glitch mode off. For one car, apply to the selected race mode and optionally use Copy ECU + turbo to all 5 modes. In Batch Edit, select owned cars and click **Max Legal Power · all modes** to tune all five race modes independently for each eligible car. Cars missing the required upgrades or a valid model are skipped and listed; no parts are installed automatically. Progress, cancellation and one-step undo are supported. No extended raw-byte option.
 - Separate native-range glitch presets with adjustable low/high RPM splits.
 - Chassis and gearing controls, installed performance upgrades, unique parts, and batch edits.
 - Career completion and cash editing (up to the signed 32-bit save-field limit).

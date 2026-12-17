@@ -154,6 +154,10 @@ export function legalPowerCurve(model,setup,kind){
 export function protectedUpperBands(setup){
  return ['ecu','turbo'].every(k=>setup.slice(curveOff(k)+5,curveOff(k)+9).every(b=>b>=100));
 }
+// The two lowest RPM bands may donate torque, but are never boosted.
+export function protectedLowBands(setup){
+ return ['ecu','turbo'].every(k=>setup.slice(curveOff(k),curveOff(k)+2).every(b=>b<=100));
+}
 export function balancedPowerScore(before,after){
  return 0.5*(after.peakPower/before.peakPower+after.peakTorque/before.peakTorque);
 }
@@ -163,43 +167,75 @@ export function maxLegalPowerPreset(model,setup){
  const kinds=['ecu','turbo'];
  const limits=Object.fromEntries(kinds.map(k=>[k,curveConstraints(model,neutral,k)]));
  if(kinds.some(k=>!limits[k]||!legalPowerConstraint(limits[k],neutral,k)))throw Error('Standard ECU and turbo tuning requires both tuning upgrades and valid native ranges.');
- const valid=a=>protectedUpperBands(a)&&kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
+ const valid=a=>protectedUpperBands(a)&&protectedLowBands(a)&&kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
  const before=model.enginePeaks(neutral);
  if(!Number.isFinite(before.peakPower)||before.peakPower<=0||!Number.isFinite(before.peakTorque)||before.peakTorque<=0)throw Error('The engine power model is unavailable for this car.');
  let best=neutral,score=1,upper=0;
  // Compare percentage gains, not raw HP vs N·m. Neither peak is allowed
  // below neutral, so the score cannot trade one metric for a loss in the
- // other. When scores tie, prefer more torque in the protected upper bands.
+ // other. Apply a small weighted donor preference, then favor upper
+ // torque when scores tie.
  const upperGain=a=>kinds.reduce((sum,k)=>{
    const off=curveOff(k),pts=limits[k].pts;
    return sum+pts.slice(5).reduce((gain,p,i)=>gain+(a[off+5+i]===100?0:cv(p,a[off+5+i])-p.stock),0);
  },0);
+ // Favor extracting torque from lower RPM, with a descending weight.
+ const donorGain=a=>kinds.reduce((sum,k)=>{
+   const off=curveOff(k),pts=limits[k].pts;
+   return sum+pts.slice(0,5).reduce((gain,p,i)=>gain+(a[off+i]===100?0:p.stock-cv(p,a[off+i]))*[5,4,3,2,1][i],0);
+ },0)/Math.max(1,before.peakTorque*5);
  const consider=a=>{
    if(!valid(a))return false;
    const r=model.enginePeaks(a);
    if(!Number.isFinite(r.peakPower)||!Number.isFinite(r.peakTorque)||r.peakPower<before.peakPower||r.peakTorque<before.peakTorque)return false;
-   const value=balancedPowerScore(before,r),gain=upperGain(a);
+   const priority=donorGain(a),value=balancedPowerScore(before,r)+0.06*priority,gain=upperGain(a);
    if(value<score-1e-9||(Math.abs(value-score)<=1e-9&&gain<=upper+1e-6))return false;
    best=a;score=value;upper=gain;return true;
  };
- // A current, fully legal protected tune can be retained if it already
- // scores well. An imported glitch or depleted upper band is not inherited.
- consider(setup.slice());
+ // Start the preset from neutral and transfer torque in donor order.
+ // A paired move simultaneously decreases a lower RPM point and increases
+ // a later point of the SAME curve. It is accepted only when the two
+ // native budgets (raw and clamped) are still satisfied. No independent
+ // edits or torque-restoration / glitch paths are used.
+ const actual=(p,b)=>b===100?p.stock:cv(p,b);
+ function pairedCandidates(start,k,from,to){
+   const {pts,allowed}=limits[k],off=curveOff(k);
+   const oldFrom=start[off+from],oldTo=start[off+to];
+   const decreases=allowed[from].filter(b=>b<oldFrom);
+   const increases=allowed[to].filter(b=>b>oldTo);
+   if(!decreases.length||!increases.length)return;
+   const residual=pts.reduce((sum,p,i)=>sum+actual(p,start[off+i])-p.stock,0);
+   const available=actual(pts[from],oldFrom)-actual(pts[from],decreases[0]);
+   const feasible=increases.filter(b=>actual(pts[to],b)-actual(pts[to],oldTo)<=available-residual+0.49);
+   if(!feasible.length)return;
+   // Include both small steps and larger transfers, with nearby quantized
+   // alternatives to avoid missing a legal budget match due to rounding.
+   const n=feasible.length,indices=new Set([0,1,2,3,n-1,n-2,n-3]);
+   for(const f of [0.125,0.25,0.5,0.75]){const i=Math.round((n-1)*f);for(const j of [-1,0,1])indices.add(i+j);}
+   for(const i of indices){
+     if(i<0||i>=n)continue;
+     const b=feasible[i],delta=actual(pts[to],b)-actual(pts[to],oldTo);
+     const target=actual(pts[from],oldFrom)-delta-residual;
+     const nearest=decreases.reduce((best,x)=>Math.abs(actual(pts[from],x)-target)<Math.abs(actual(pts[from],best)-target)?x:best,decreases[0]);
+     const a=start.slice();a[off+from]=nearest;a[off+to]=b;
+     if(legalPowerConstraint(limits[k],a,k))consider(a);
+   }
+ }
  for(let pass=0;pass<5;pass++){
    const previous=best;
    for(const k of kinds){
      const off=curveOff(k),points=nativeCurveLimits(model,best,k);
      if(!points)continue;
-     // Start with the highest RPM bands, then look for legal donor changes
-     // in the lower five. Never request a reduction of an upper band.
-     for(const i of [8,7,6,5,0,1,2,3,4]){
-       const start=best,cur=start[off+i],p=points[i];
-       const lo=i>=5?cur:p.editableMin,hi=p.editableMax;
-       const targets=new Set([hi,lo]);
-       for(const bound of [hi,lo])for(const frac of [0.125,0.25,0.5,0.75])targets.add(Math.round(cur+(bound-cur)*frac));
-       for(const wanted of targets){
-         if(wanted===cur||(i>=5&&wanted<cur))continue;
-         consider(standardPoint(model,start,k,i,wanted));
+     for(const i of [0,1,2,3,4]){
+       // Try standard donor moves as well as paired redistributions;
+       // finish the lowest donor before considering the next RPM band.
+       for(let iteration=0;iteration<2;iteration++){
+         const start=best,cur=start[off+i],lo=points[i].editableMin;
+         const targets=new Set([lo]);
+         for(const frac of [0.125,0.25,0.5,0.75])targets.add(Math.round(cur+(lo-cur)*frac));
+         for(const wanted of targets)if(wanted<cur)consider(standardPoint(model,start,k,i,wanted));
+         for(let j=8;j>=Math.max(2,i+1);j--)pairedCandidates(start,k,i,j);
+         if(best===start)break;
        }
      }
    }
@@ -231,7 +267,7 @@ export async function batchMaxLegalPower(game,working,selection,onProgress=()=>{
      for(let mode=0;mode<5;mode++){
        try{
          const a=getSetup(working,slot,mode),r=maxLegalPowerPreset(model,a);
-         if(!protectedUpperBands(r.setup)||!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
+         if(!protectedUpperBands(r.setup)||!protectedLowBands(r.setup)||!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
          setups.push(r.setup);
        }catch(e){reason=d.SETUP_NAMES[mode]+': '+e.message;break;}
        completed++;
