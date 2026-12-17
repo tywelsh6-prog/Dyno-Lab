@@ -974,6 +974,9 @@ export class DynoModel {
         this.addUniques(p);
         return p;
     }
+    enginePeaks(setup) {
+        return peaks(this.tuned(setup));
+    }
     evaluate(setup) {
         const p = this.tuned(setup);
         return {

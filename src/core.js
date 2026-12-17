@@ -134,6 +134,105 @@ export function nativeGlitchBoth(model,setup,ecuSplit=5,turboSplit=6){
  return nativeGlitchPreset(model,nativeGlitchPreset(model,setup,'ecu',ecuSplit),'turbo',turboSplit);
 }
 export function resetCurve(setup,kind){const out=setup.slice();out.fill(100,curveOff(kind),curveOff(kind)+9);return out}
+// This preset never uses the independent native-glitch editor. Search
+// standard-mode adjustments only and reject candidates that would invoke
+// the model's whole-curve torque restoration (threshold: 1 N·m total).
+// Neutral means the unchanged stock value, including the stock-at-cap case.
+function legalPowerConstraint(c,setup,kind){
+ if(!c)return false;
+ const bytes=Array.from(setup.slice(curveOff(kind),curveOff(kind)+9));
+ if(!bytes.every((b,i)=>c.allowed[i].includes(b)))return false;
+ const actualResidual=c.pts.reduce((sum,p,i)=>sum+(bytes[i]===100?0:cv(p,bytes[i])-p.stock),0);
+ return Math.abs(actualResidual)<0.49&&Math.abs(curveSum(c.pts,bytes)-c.budget)<=c.tolerance;
+}
+export function legalPowerCurve(model,setup,kind){
+ return legalPowerConstraint(curveConstraints(model,setup,kind),setup,kind);
+}
+export function maxLegalPowerPreset(model,setup){
+ if(!model||setup.length!==41)throw Error('Load the matching game database and select a car.');
+ const neutral=resetCurve(resetCurve(setup,'ecu'),'turbo');
+ const kinds=['ecu','turbo'];
+ const limits=Object.fromEntries(kinds.map(k=>[k,curveConstraints(model,neutral,k)]));
+ if(kinds.some(k=>!limits[k]||!legalPowerConstraint(limits[k],neutral,k)))throw Error('Standard ECU and turbo tuning requires both tuning upgrades and valid native ranges.');
+ const valid=a=>kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
+ const before=model.enginePeaks(neutral);
+ if(!Number.isFinite(before.peakPower)||before.peakPower<=0)throw Error('The engine power model is unavailable for this car.');
+ let best=neutral,score=before.peakPower;
+ const consider=a=>{
+   if(!valid(a))return false;
+   const power=model.enginePeaks(a).peakPower;
+   if(!Number.isFinite(power)||power<=score+1e-6)return false;
+   best=a;score=power;return true;
+ };
+ // A currently legal tune is also a possible starting point; an imported
+ // glitch is ignored, rather than carried into the legal search.
+ consider(setup.slice());
+ // Search both curves with the exact same rebalancing routine used by the
+ // standard sliders. Search all RPM bands, not a fixed low/high split.
+ // A bounded multi-pass coordinate search finds a strong legal candidate,
+ // but is not an exhaustive proof of the mathematical maximum.
+ for(let pass=0;pass<4;pass++){
+   const startScore=score;
+   for(const k of kinds){
+     const off=curveOff(k),points=nativeCurveLimits(model,best,k);
+     if(!points)continue;
+     const order=Array.from({length:9},(_,i)=>8-i);
+     for(const i of order){
+       const start=best,cur=start[off+i],p=points[i];
+       const targets=new Set([p.editableMax,p.editableMin]);
+       for(const bound of [p.editableMax,p.editableMin])for(const frac of [0.25,0.5,0.75])targets.add(Math.round(cur+(bound-cur)*frac));
+       for(const wanted of targets){
+         if(wanted===cur)continue;
+         consider(standardPoint(model,start,k,i,wanted));
+       }
+     }
+   }
+   if(score<=startScore+1e-6)break;
+ }
+ if(!valid(best))throw Error('Legal preset validation failed; no changes applied.');
+ return {setup:best.slice(),before,after:model.enginePeaks(best)};
+}
+// Prepare all five modes of each selected, eligible car before writing
+// anything for that car. The caller commits the result as a single undo step.
+// Unavailable/invalid models are reported instead of installing parts or
+// leaving a car only partly tuned. A thrown progress callback cancels safely.
+export async function batchMaxLegalPower(game,working,selection,onProgress=()=>{}){
+ if(!game)throw Error('Load the matching game database.');
+ const selected=[...new Set(selection)].filter(i=>Number.isInteger(i)&&i>=0&&i<l.slotCount(working)&&slots.isCarBought(working,i));
+ if(!selected.length)throw Error('Select at least one owned car.');
+ let next=working.slice(),completed=0;
+ const total=selected.length*5,applied=[],skipped=[];
+ await onProgress({completed,total,slot:null,mode:null});
+ for(const slot of selected){
+   let model,reason=null;
+   const setups=[];
+   try{
+     model=modelFor(game,working,slot);
+     if(!model)reason='Vehicle not found in the loaded database.';
+     else if(!model.ecuTunable||!model.turboTunable)reason='Both ECU and turbo tuning upgrades must be installed.';
+   }catch(e){reason=e.message;}
+   if(!reason){
+     for(let mode=0;mode<5;mode++){
+       try{
+         const a=getSetup(working,slot,mode),r=maxLegalPowerPreset(model,a);
+         if(!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
+         setups.push(r.setup);
+       }catch(e){reason=d.SETUP_NAMES[mode]+': '+e.message;break;}
+       completed++;
+       await onProgress({completed,total,slot,mode});
+     }
+   }
+   if(reason){
+     skipped.push({slot,reason});
+     completed+=5-setups.length;
+     await onProgress({completed,total,slot,mode:null});
+   }else{
+     for(let mode=0;mode<5;mode++)next=setSetup(next,slot,mode,setups[mode]);
+     applied.push(slot);
+   }
+ }
+ return {working:next,applied,skipped,profiles:applied.length*5};
+}
 export function performanceCurve(model,setup){
  const p=model.tuned(setup),f=p.f;
  const idle=f[0x1f0/4],red=f[0x1f8/4];

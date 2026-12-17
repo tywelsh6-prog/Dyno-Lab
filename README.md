@@ -2,10 +2,10 @@
 
 A browser-based career save editor and dyno tuning utility for Need for Speed: Underground 2, including compatible 25-slot web-mod profiles.
 
-**Version 0.4.2** · No installation or account required · All save processing happens locally on your device.
+**Version 0.4.4** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
-https://tywelsh6-prog.github.io/Dyno-Lab/index.html -- easy to use link
+
 1. Open the project's GitHub Pages site (once published), or download and open `index.html` in a current version of Chrome or Edge.
 2. Export a backup from your game. Keep an untouched original.
 3. Import the backup ZIP in Dyno Lab. Alternatively, load the career file and matching `GARAGE.DAT`.
@@ -16,13 +16,14 @@ https://tywelsh6-prog.github.io/Dyno-Lab/index.html -- easy to use link
 
 - Supports five native garage slots and compatible N2GA v2 25-slot saves.
 - Estimated horsepower and torque graphs; manual ECU and turbo tuning with game-derived bounds.
-- Native-range glitch presets with adjustable low/high RPM splits. Automatic curve optimization and independent extended raw-byte tuning are not offered.
+- **Max Legal Power** preset for ECU and turbo: searches standard slider adjustments for the highest modeled peak horsepower found; checks individual native bounds and separate torque budgets. Requires both installed tuning upgrades and glitch mode off. For one car, apply to the selected race mode and optionally use Copy ECU + turbo to all 5 modes. In Batch Edit, select owned cars and click **Max Legal Power · all modes** to tune all five race modes independently for each eligible car. Cars missing the required upgrades or a valid model are skipped and listed; no parts are installed automatically. Progress, cancellation and one-step undo are supported. No extended raw-byte option.
+- Separate native-range glitch presets with adjustable low/high RPM splits.
 - Chassis and gearing controls, installed performance upgrades, unique parts, and batch edits.
 - Career completion and cash editing (up to the signed 32-bit save-field limit).
 - Replace a car with one of 31 stock templates or an owned donor record from the current garage or a matching donor backup.
 - Undo, export to a separate backup, and save checksum/garage fingerprint validation.
 
-Dyno estimates use a reverse-engineered reference physics model; they are not direct game measurements. The glitch presets approximate final saved byte shapes, not the original in-game dyno sequence. Custom car replacements require genuine compatible owned donor records rather than unsafe identity-only edits. Career completion completes defined events, photographs and stages; it does not fabricate money, car ownership, collectibles, or unique rewards. Ranked profiles are not supported. Keep original backups and verify edits in-game, preferably offline. Respect the rules of any multiplayer server.
+Max Legal Power is a bounded search, not an exhaustive optimum or a guarantee of an in-game dyno result. Dyno estimates use a reverse-engineered reference physics model; they are not direct game measurements. The glitch presets approximate final saved byte shapes, not the original in-game dyno sequence. Custom car replacements require genuine compatible owned donor records rather than unsafe identity-only edits. Career completion completes defined events, photographs and stages; it does not fabricate money, car ownership, collectibles, or unique rewards. Ranked profiles are not supported. Keep original backups and verify edits in-game, preferably offline. Respect the rules of any multiplayer server.
 
 ## Privacy and compatibility
 
@@ -45,6 +46,8 @@ Regression tests use your own private fixtures; no private save fixtures are com
 node src/test-v04.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-native.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-glitch.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
+node src/test-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
+node src/test-batch-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 ```
 
 See [DEPLOY.md](DEPLOY.md) for publishing this repository with GitHub Pages.

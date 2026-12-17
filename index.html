@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dyno Lab | Save editor</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1017;--panel:#111923;--card:#151f2b;--line:#263543;--muted:#8597a9;--text:#e9f0f5;--green:#b8f85b;--cyan:#5fd8f6;--amber:#f6b94d}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 system-ui,sans-serif;color:var(--text)}button,input,select{font:inherit}button,select,input[type=number]{background:#1b2735;color:var(--text);border:1px solid #334354;border-radius:7px;padding:9px 12px}button{cursor:pointer;transition:background .12s,border .12s}button:hover:not(:disabled){background:#293c4e;border-color:#7390aa}button:disabled{opacity:.35;cursor:not-allowed}button.primary{color:#132209;background:var(--green);font-weight:750;border-color:var(--green)}button.primary:hover:not(:disabled){background:#d7ffa6}button.active{border-color:var(--green);color:var(--green);background:#243723}button.danger{color:#ffc2a6}input[type=checkbox],input[type=range]{accent-color:var(--green)}input[type=number]{width:85px;padding:6px 8px}input[type=file]{max-width:100%;font-size:12px;color:var(--muted);margin-top:7px}input::file-selector-button{background:#26384a;color:var(--text);border:0;border-radius:5px;padding:7px 10px;margin-right:8px;cursor:pointer}header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#101720;position:sticky;top:0;z-index:3}.logo{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--green);font-style:italic}.logo span{color:#f1f5f9}.header-right{display:flex;align-items:center;gap:12px}.subtle{color:var(--muted);font-size:12px}.layout{max-width:1540px;margin:auto;padding:21px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px}.sidebar{display:flex;flex-direction:column;gap:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px}.panel h2,.panel h3{margin:0 0 12px}.panel h2{font-size:17px}.panel h3{font-size:15px}.upload{padding:14px;display:grid;gap:13px}.upload label{display:block;font-size:12px;font-weight:650}.upload .filebox{border-bottom:1px solid var(--line);padding-bottom:11px}.upload .filebox:last-child{border:0;padding-bottom:0}.status{font-size:12px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}.success{color:var(--green)}.warn{color:var(--amber)}.error{color:#ff8f9a}.slotlist{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:530px;overflow:auto}.slot{position:relative;text-align:left;padding:9px 8px;min-height:58px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px}.slot b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.slot small{color:var(--muted);font-size:10px}.slot.sel{border-color:var(--green);background:#233423}.slot.sel small{color:#c5e8a8}.slot.empty{opacity:.6}.main{display:flex;flex-direction:column;gap:16px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px}.top h1{font-size:29px;line-height:1.15;margin:5px 0;letter-spacing:-.8px}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{font-size:13px}.metricgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{padding:13px 13px;border-radius:8px;background:var(--card);border:1px solid var(--line)}.metric label{font-size:11px;color:var(--muted);display:block}.metric strong{font-size:28px;letter-spacing:-1px;font-variant-numeric:tabular-nums;white-space:nowrap;display:block}.metric small{display:block;color:var(--muted);font-size:11px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.section-title h2{margin:0}.graph{margin-top:10px;background:#101821;border:1px solid var(--line);border-radius:8px;overflow:hidden}.graph svg{width:100%;height:auto;display:block}.chartnote{font-size:12px;color:var(--muted);margin-top:7px}.legend{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.controlpanel{display:grid;gap:14px}.curve-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.check{display:flex;align-items:center;gap:8px;cursor:pointer}.check input{width:17px;height:17px}.bargrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}.barcol{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.barcol .bartrack{width:100%;height:135px;position:relative;background:#263442;border-radius:5px;overflow:hidden;max-width:48px}.barfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#5c963a,#c6ff70);border-radius:4px}.barcol input[type=range]{writing-mode:vertical-lr;direction:rtl;height:130px;width:100%;max-width:48px;position:absolute;inset:2px 0;margin:0;opacity:.8;cursor:ns-resize}.barcol input[type=number]{width:100%;max-width:70px;text-align:center;padding:6px 2px}.barcol small{color:var(--muted);font-size:10px;white-space:nowrap}.barcol .rpm{font-size:11px;color:#b4c3d3}.callout{padding:12px;background:#24271d;border:1px solid #594b2b;border-radius:8px;color:#ffda8b;font-size:12px}.mutedline{font-size:12px;color:var(--muted);margin:4px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.partsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.partgroup{background:var(--card);border:1px solid var(--line);padding:12px;border-radius:8px;min-width:0}.partgroup h3{margin-bottom:8px;color:var(--cyan)}.partgroup label{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin:6px 0}.partgroup input[type=checkbox]{flex:none;margin:2px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;font-weight:600}.table td:first-child{font-weight:550}.table input[type=range]{width:100%;min-width:80px}.emptyview{min-height:370px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}.emptyview h2{color:var(--text)}.emptyview p{max-width:510px}.batchgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.batchgrid label{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px 6px;display:flex;align-items:center;gap:4px;overflow:hidden;font-size:11px}.batchgrid label span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.footer{padding:10px 0;color:var(--muted);font-size:11px}.notice{border-left:3px solid var(--cyan);padding:8px 10px;background:#14232e;font-size:12px;margin:7px 0}#toast{position:fixed;bottom:20px;right:20px;max-width:430px;padding:13px 18px;border:1px solid var(--line);border-radius:9px;background:#233446;color:#e9f0f5;z-index:10;box-shadow:0 8px 25px #0007;display:none}#toast.show{display:block}@media(max-width:1000px){.layout{grid-template-columns:215px minmax(0,1fr);gap:12px;padding:12px}.partsgrid{grid-template-columns:1fr 1fr}.metricgrid{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:24px}.batchgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:740px){header{height:auto;min-height:62px;padding:10px;flex-wrap:wrap;gap:7px}.layout{display:block}.sidebar{margin-bottom:12px}.slotlist{grid-template-columns:repeat(5,1fr);max-height:none}.upload{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}.bargrid{gap:3px}.barcol small{font-size:8px}.partsgrid,.two{grid-template-columns:1fr}.panel{padding:12px}.table{font-size:11px}.table td,.table th{padding:7px 3px}}
-.progress-track{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:15px 0}.progress-track>div{height:100%;background:var(--green)}.cap-label{color:var(--amber)!important;font-size:9px!important;white-space:normal!important;text-align:center}.torqueval{color:#b5ddec!important;font-size:11px!important}.glitch-notice{border-left-color:var(--green)}.glitch-presets{border:1px solid #334830;border-radius:8px;background:#131f1a;padding:12px}.glitch-presets .mutedline button{font-size:11px;padding:5px 7px;margin:5px 2px 0 0}</style></head><body>
-<header><div><div class="logo">DYNO <span>LAB</span></div><div class="subtle">Advanced career save editor · v0.4.2</div></div><div class="header-right"><span id="dirty" class="subtle">No profile loaded</span><button id="undo" disabled>Undo</button><button id="export" class="primary" disabled>Export backup ZIP</button></div></header>
+.progress-track{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:15px 0}.progress-track>div{height:100%;background:var(--green)}.cap-label{color:var(--amber)!important;font-size:9px!important;white-space:normal!important;text-align:center}.torqueval{color:#b5ddec!important;font-size:11px!important}.glitch-notice{border-left-color:var(--green)}.glitch-presets{border:1px solid #334830;border-radius:8px;background:#131f1a;padding:12px}.glitch-presets .mutedline button{font-size:11px;padding:5px 7px;margin:5px 2px 0 0}#legalBatchDialog{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:22px;box-shadow:0 15px 55px #0008}#legalBatchDialog::backdrop{background:#000a}#legalBatchProgress{width:100%;height:12px;margin:15px 0;accent-color:var(--green)}#legalBatchDialog .inline{justify-content:flex-end}</style></head><body>
+<header><div><div class="logo">DYNO <span>LAB</span></div><div class="subtle">Advanced career save editor · v0.4.4</div></div><div class="header-right"><span id="dirty" class="subtle">No profile loaded</span><button id="undo" disabled>Undo</button><button id="export" class="primary" disabled>Export backup ZIP</button></div></header>
 <div class="layout"><aside class="sidebar">
 <div class="panel upload"><h2>Import files</h2><div class="filebox"><label for="backup">Game backup ZIP</label><input id="backup" type="file" accept=".zip"><div class="status" id="backupStatus">Recommended: original backup</div></div>
 <div class="filebox"><label for="career">Career file (optional)</label><input id="career" type="file"><label for="garage" style="margin-top:9px">Matching GARAGE.DAT</label><input id="garage" type="file"><button id="loadPair" style="margin-top:8px;width:100%">Load file pair</button></div>
@@ -12,6 +12,7 @@
 <div class="panel"><h3>Local processing</h3><div class="mutedline">Your files stay in this browser. Export creates a new backup. Keep your untouched original.</div></div></aside>
 <main class="main" id="main"><div class="panel emptyview"><div><h2>Load your garage</h2><p>Choose a backup ZIP or the matching career and garage files. Load GLOBALB.LZC for live engine estimates and native ECU / turbo adjustment ranges.</p></div></div></main></div>
 <div id="toast" role="status"></div>
+<dialog id="legalBatchDialog" aria-labelledby="legalBatchTitle"><h2 id="legalBatchTitle">Applying Max Legal Power</h2><p id="legalBatchLabel" role="status" class="mutedline">Preparing…</p><progress id="legalBatchProgress" aria-label="Batch tuning progress" max="1" value="0"></progress><div class="inline"><button id="legalBatchCancel" type="button">Cancel</button></div></dialog>
 <script>(()=>{
 "use strict";
 const __modules={};
@@ -2108,6 +2109,9 @@ class DynoModel {
         this.addUniques(p);
         return p;
     }
+    enginePeaks(setup) {
+        return peaks(this.tuned(setup));
+    }
     evaluate(setup) {
         const p = this.tuned(setup);
         return {
@@ -3601,6 +3605,105 @@ function nativeGlitchBoth(model,setup,ecuSplit=5,turboSplit=6){
  return nativeGlitchPreset(model,nativeGlitchPreset(model,setup,'ecu',ecuSplit),'turbo',turboSplit);
 }
 function resetCurve(setup,kind){const out=setup.slice();out.fill(100,curveOff(kind),curveOff(kind)+9);return out}
+// This preset never uses the independent native-glitch editor. Search
+// standard-mode adjustments only and reject candidates that would invoke
+// the model's whole-curve torque restoration (threshold: 1 N·m total).
+// Neutral means the unchanged stock value, including the stock-at-cap case.
+function legalPowerConstraint(c,setup,kind){
+ if(!c)return false;
+ const bytes=Array.from(setup.slice(curveOff(kind),curveOff(kind)+9));
+ if(!bytes.every((b,i)=>c.allowed[i].includes(b)))return false;
+ const actualResidual=c.pts.reduce((sum,p,i)=>sum+(bytes[i]===100?0:cv(p,bytes[i])-p.stock),0);
+ return Math.abs(actualResidual)<0.49&&Math.abs(curveSum(c.pts,bytes)-c.budget)<=c.tolerance;
+}
+function legalPowerCurve(model,setup,kind){
+ return legalPowerConstraint(curveConstraints(model,setup,kind),setup,kind);
+}
+function maxLegalPowerPreset(model,setup){
+ if(!model||setup.length!==41)throw Error('Load the matching game database and select a car.');
+ const neutral=resetCurve(resetCurve(setup,'ecu'),'turbo');
+ const kinds=['ecu','turbo'];
+ const limits=Object.fromEntries(kinds.map(k=>[k,curveConstraints(model,neutral,k)]));
+ if(kinds.some(k=>!limits[k]||!legalPowerConstraint(limits[k],neutral,k)))throw Error('Standard ECU and turbo tuning requires both tuning upgrades and valid native ranges.');
+ const valid=a=>kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
+ const before=model.enginePeaks(neutral);
+ if(!Number.isFinite(before.peakPower)||before.peakPower<=0)throw Error('The engine power model is unavailable for this car.');
+ let best=neutral,score=before.peakPower;
+ const consider=a=>{
+   if(!valid(a))return false;
+   const power=model.enginePeaks(a).peakPower;
+   if(!Number.isFinite(power)||power<=score+1e-6)return false;
+   best=a;score=power;return true;
+ };
+ // A currently legal tune is also a possible starting point; an imported
+ // glitch is ignored, rather than carried into the legal search.
+ consider(setup.slice());
+ // Search both curves with the exact same rebalancing routine used by the
+ // standard sliders. Search all RPM bands, not a fixed low/high split.
+ // A bounded multi-pass coordinate search finds a strong legal candidate,
+ // but is not an exhaustive proof of the mathematical maximum.
+ for(let pass=0;pass<4;pass++){
+   const startScore=score;
+   for(const k of kinds){
+     const off=curveOff(k),points=nativeCurveLimits(model,best,k);
+     if(!points)continue;
+     const order=Array.from({length:9},(_,i)=>8-i);
+     for(const i of order){
+       const start=best,cur=start[off+i],p=points[i];
+       const targets=new Set([p.editableMax,p.editableMin]);
+       for(const bound of [p.editableMax,p.editableMin])for(const frac of [0.25,0.5,0.75])targets.add(Math.round(cur+(bound-cur)*frac));
+       for(const wanted of targets){
+         if(wanted===cur)continue;
+         consider(standardPoint(model,start,k,i,wanted));
+       }
+     }
+   }
+   if(score<=startScore+1e-6)break;
+ }
+ if(!valid(best))throw Error('Legal preset validation failed; no changes applied.');
+ return {setup:best.slice(),before,after:model.enginePeaks(best)};
+}
+// Prepare all five modes of each selected, eligible car before writing
+// anything for that car. The caller commits the result as a single undo step.
+// Unavailable/invalid models are reported instead of installing parts or
+// leaving a car only partly tuned. A thrown progress callback cancels safely.
+async function batchMaxLegalPower(game,working,selection,onProgress=()=>{}){
+ if(!game)throw Error('Load the matching game database.');
+ const selected=[...new Set(selection)].filter(i=>Number.isInteger(i)&&i>=0&&i<l.slotCount(working)&&slots.isCarBought(working,i));
+ if(!selected.length)throw Error('Select at least one owned car.');
+ let next=working.slice(),completed=0;
+ const total=selected.length*5,applied=[],skipped=[];
+ await onProgress({completed,total,slot:null,mode:null});
+ for(const slot of selected){
+   let model,reason=null;
+   const setups=[];
+   try{
+     model=modelFor(game,working,slot);
+     if(!model)reason='Vehicle not found in the loaded database.';
+     else if(!model.ecuTunable||!model.turboTunable)reason='Both ECU and turbo tuning upgrades must be installed.';
+   }catch(e){reason=e.message;}
+   if(!reason){
+     for(let mode=0;mode<5;mode++){
+       try{
+         const a=getSetup(working,slot,mode),r=maxLegalPowerPreset(model,a);
+         if(!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
+         setups.push(r.setup);
+       }catch(e){reason=d.SETUP_NAMES[mode]+': '+e.message;break;}
+       completed++;
+       await onProgress({completed,total,slot,mode});
+     }
+   }
+   if(reason){
+     skipped.push({slot,reason});
+     completed+=5-setups.length;
+     await onProgress({completed,total,slot,mode:null});
+   }else{
+     for(let mode=0;mode<5;mode++)next=setSetup(next,slot,mode,setups[mode]);
+     applied.push(slot);
+   }
+ }
+ return {working:next,applied,skipped,profiles:applied.length*5};
+}
 function performanceCurve(model,setup){
  const p=model.tuned(setup),f=p.f;
  const idle=f[0x1f0/4],red=f[0x1f8/4];
@@ -3613,7 +3716,7 @@ function maxParts(data,slot){let result=data.slice();for(const i of parts.TUNING
 function allUniques(data,slot,on=true){let out=data;for(const p of parts.UNIQUE_PERF_PARTS)out=perf.setUniquePerfFlag(out,slot,p.index,on);return out}
 function tunePreset(setup,preset){if(preset!=='neutral')throw Error('Unknown tuning preset.');const out=setup.slice();out.fill(100,23,41);return out}
 
-return {l,s,g,d,slots,parts,perf,unlocks,zip,career,replacements,verifyPair,exportPair,modelFor,curveOff,getSetup,setSetup,legalCurve,nativeCurveLimits,standardPoint,nativeRangeCurve,nativeGlitchPoint,nativeGlitchPreset,nativeGlitchBoth,resetCurve,performanceCurve,maxParts,allUniques,tunePreset};
+return {l,s,g,d,slots,parts,perf,unlocks,zip,career,replacements,verifyPair,exportPair,modelFor,curveOff,getSetup,setSetup,legalCurve,nativeCurveLimits,standardPoint,nativeRangeCurve,nativeGlitchPoint,nativeGlitchPreset,nativeGlitchBoth,resetCurve,legalPowerCurve,maxLegalPowerPreset,batchMaxLegalPower,performanceCurve,maxParts,allUniques,tunePreset};
 })();
 __modules["ui.js"]=(()=>{
 const LICENSE_TEXT = "MIT License\n\nCopyright (c) 2025 Christopher Hack\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n";
@@ -3621,7 +3724,7 @@ const c=__modules["core.js"];
 const {l,s,d,g,slots,parts,perf,unlocks,zip,career,replacements}=c;
 const $=x=>document.getElementById(x), escape=x=>String(x).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
 let game=null, careerDB=null, careerError='', externalDonors=[], donorSource='', working=null, original=null, garageBytes=null, archive=null, profiles=[], curProfile=null, profileName='Profile', slot=0, mode=1, kind='ecu', tab='dyno', glitch=false, history=[], batch=new Set(), archiveName='NFSU2', toastTimer;
-let statsTimer;
+let statsTimer, lastLegalBatch=null, legalBatchRunning=false;
 function toast(msg,err=false){$('toast').textContent=msg;$('toast').style.borderColor=err?'#ff8796':'#56733c';$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4100)}
 function status(id,txt,cls=''){$(id).textContent=txt;$(id).className='status '+cls}
 function fileBytes(f){if(!f)throw Error('Choose the required file.');return f.arrayBuffer().then(x=>new Uint8Array(x))}
@@ -3632,7 +3735,7 @@ function setup(){return c.getSetup(working,slot,mode)}
 function saveSetup(next,message){setWorking(c.setSetup(working,slot,mode,next),message)}
 function barHeight(value,lo,hi){return hi===lo?100:Math.max(0,Math.min(100,100*(value-lo)/(hi-lo)));}
 function model(){return c.modelFor(game,working,slot)}
-function openProfile(career,garage,name){const data=c.verifyPair(career,garage);working=data;original=data.slice();garageBytes=garage;profileName=name;history=[];externalDonors=[];donorSource='';slot=Array.from({length:l.slotCount(data)},(_,i)=>i).find(i=>filled(i))??0;batch=new Set();tab='dyno';mode=1;kind='ecu';glitch=false;status('backupStatus',name+' · '+l.slotCount(data)+' slots · verified','success');render();}
+function openProfile(career,garage,name){const data=c.verifyPair(career,garage);working=data;original=data.slice();garageBytes=garage;profileName=name;history=[];lastLegalBatch=null;externalDonors=[];donorSource='';slot=Array.from({length:l.slotCount(data)},(_,i)=>i).find(i=>filled(i))??0;batch=new Set();tab='dyno';mode=1;kind='ecu';glitch=false;status('backupStatus',name+' · '+l.slotCount(data)+' slots · verified','success');render();}
 function loadSelected(p){if(working&&history.length&&!confirm('Discard unsaved changes and load another profile?'))return;let career=archive.entries[p.career].data,garage=p.garage>=0?archive.entries[p.garage].data:null;openProfile(career,garage,p.name);curProfile=p}
 $('backup').onchange=async()=>{try{const f=$('backup').files[0];if(!f)return;if(working&&history.length&&!confirm('Discard unsaved changes and load another backup?'))return;status('backupStatus','Reading ZIP…');let a=await zip.readZip(await fileBytes(f));let found=[];a.entries.forEach((entry,index)=>{let np=entry.name.split('/'),n=np.at(-1),dir=np.at(-2);if(n===dir&&entry.data.length===l.PROFILE_SIZE&&s.checkSave(entry.data).ok){let folder=np.slice(0,-1).join('/');found.push({name:n,career:index,garage:a.entries.findIndex(e=>e.name.toLowerCase()===(folder+'/GARAGE.DAT').toLowerCase())})}});if(!found.length)throw Error('No recognized career profile found in ZIP.');const p=found[0];openProfile(a.entries[p.career].data,p.garage>=0?a.entries[p.garage].data:null,p.name);archive=a;archiveName=f.name.replace(/\.zip$/i,'');profiles=found;curProfile=p;const pick=$('profilePick');pick.replaceChildren();if(found.length>1){const label=document.createElement('label');label.textContent='Profile';const select=document.createElement('select');select.style.width='100%';found.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;select.append(o)});select.onchange=()=>{try{loadSelected(found[+select.value])}catch(e){toast(e.message,true)}};pick.append(label,select)}}catch(e){status('backupStatus',e.message,'error');toast(e.message,true)}};
 $('loadPair').onclick=async()=>{try{if(working&&history.length&&!confirm('Discard unsaved changes?'))return;const cf=$('career').files[0],gf=$('garage').files[0];openProfile(await fileBytes(cf),gf?await fileBytes(gf):null,cf.name);archive=null;curProfile=null;$('profilePick').replaceChildren();archiveName=cf.name;}catch(e){toast(e.message,true)}};
@@ -3665,7 +3768,7 @@ function hostedDatabase(name,label){
 }
 $('hostedLzc').onclick=()=>hostedDatabase('GLOBALB.LZC','Modded GLOBALB.LZC');
 $('hostedBun').onclick=()=>hostedDatabase('GLOBALB.BUN','Original-format GLOBALB.BUN');
-$('undo').onclick=()=>{if(history.length){working=history.pop();render();toast('Last edit undone')}}
+$('undo').onclick=()=>{if(history.length){working=history.pop();lastLegalBatch=null;render();toast('Last edit undone')}}
 $('export').onclick=()=>{try{const result=c.exportPair(working,garageBytes);let a;if(archive&&curProfile){a={entries:archive.entries.map((e,i)=>({...e,data:i===curProfile.career?result.career:i===curProfile.garage?result.garage:e.data})),comment:archive.comment}}else{const prefix='NFS Underground 2/'+profileName+'/';const entry=(name,data)=>({name:prefix+name,data,...zip.dosDateTime(),utf8:true,versionMadeBy:20,internalAttributes:0,externalAttributes:0});a={entries:[entry(profileName,result.career),...(result.garage?[entry('GARAGE.DAT',result.garage)]:[])],comment:new Uint8Array()}}const blob=new Blob([zip.writeZip(a)],{type:'application/zip'});const url=URL.createObjectURL(blob);const el=document.createElement('a');el.href=url;el.download=archiveName+'_DynoLab_edited.zip';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Export generated; career CRC + garage fingerprint verified.')}catch(e){toast(e.message,true)}}
 window.addEventListener('beforeunload',e=>{if(history.length){e.preventDefault();e.returnValue=''}})
 const button=(text,action,active=false,disabled=false)=>'<button '+(active?'class="active" ':'')+(disabled?'disabled ':'')+'data-act="'+action+'">'+text+'</button>';
@@ -3692,7 +3795,7 @@ function dynoPanel(){let a=setup(),m=safeModel();let content='<div class="panel"
   const clamped=Math.max(lo,Math.min(hi,v)),atStockCap=p&&p.nativeMax<=100&&Math.abs(p.max-p.stock)<Math.max(1,Math.abs(p.max-p.min)/100);
   const info=p?'Available byte range: '+lo+'–'+hi+'; modeled stock '+p.stock.toFixed(1)+' N·m; modeled cap '+p.max.toFixed(1)+' N·m':'Native model unavailable';
   return '<div class="barcol" title="'+escape(info)+'"><span class="rpm">'+(p?Math.round(p.rpm)+' rpm':'Band '+(i+1))+'</span><div class="bartrack"><div class="barfill" style="height:'+barHeight(v,lo,hi)+'%"></div><input aria-label="'+kind+' band '+(i+1)+'" data-curve="'+i+'" type="range" min="'+lo+'" max="'+hi+'" value="'+clamped+'" '+(!editable||lo===hi?'disabled':'')+'></div><input aria-label="'+kind+' byte '+(i+1)+'" data-curve="'+i+'" type="number" min="'+lo+'" max="'+hi+'" value="'+v+'" '+(!editable?'disabled':'')+'><small>'+ (p?lo+'–'+hi:'Locked')+'</small>'+(p?'<small class="torqueval">'+p.value.toFixed(0)+' N·m</small>'+(glitch?'<small class="subtle">Effective '+p.effective.toFixed(0)+'</small>':''):'')+(atStockCap?'<small class="cap-label">Stock at cap*</small>':'')+'</div>'
- }).join('')+'</div><p class="mutedline">'+(glitch?'Individual native limits only. Effective torque includes the model’s dyno-load redistribution and installed unique upgrades. *Stock at cap = no headroom above the stock byte.':'Each bar is scaled to its estimated native range. 100 = stock byte. Other bands adjust to maintain the shared torque budget. *Stock at cap indicates that the upstream model already places that RPM band at its estimated maximum; this is not yet verified against the modded game.')+'</p><div class="inline">'+button('Reset this curve','resetcurve')+button('Reset both','preset:neutral')+button('Copy ECU + turbo to all 5 modes','copyModes',false,(!curveAccepted(m,a,'ecu')||!curveAccepted(m,a,'turbo')))+'</div>'+(glitch?'<div class="glitch-presets"><h3>Native glitch presets</h3><div class="inline">'+button('Low 5 / high 4 · current curve','glitch:5',false,!points)+button('Low 6 / high 3 · current curve','glitch:6',false,!points)+button('ECU low 5 + turbo low 6','glitch:both',false,!m||!m.curve(a,'ecu')||!m.curve(a,'turbo'))+'</div><div class="mutedline">Custom split: '+[1,2,3,4,5,6,7,8].map(n=>button(String(n)+' low / '+(9-n)+' high','glitch:'+n,false,!points)).join(' ')+'</div></div>':'')+'</div>';
+ }).join('')+'</div><p class="mutedline">'+(glitch?'Individual native limits only. Effective torque includes the model’s dyno-load redistribution and installed unique upgrades. *Stock at cap = no headroom above the stock byte.':'Each bar is scaled to its estimated native range. 100 = stock byte. Other bands adjust to maintain the shared torque budget. *Stock at cap indicates that the upstream model already places that RPM band at its estimated maximum; this is not yet verified against the modded game.')+'</p><div class="inline">'+button('Max Legal Power','preset:legalpower',false,glitch||!m||!m.ecuTunable||!m.turboTunable)+' '+button('Reset this curve','resetcurve')+button('Reset both','preset:neutral')+button('Copy ECU + turbo to all 5 modes','copyModes',false,(!curveAccepted(m,a,'ecu')||!curveAccepted(m,a,'turbo')))+'</div><p class="mutedline">'+(glitch?'Turn off glitch mode to use Max Legal Power.':'Max Legal Power searches standard ECU + turbo settings for the highest estimated peak horsepower found, while preserving both native torque budgets.')+'</p>'+(glitch?'<div class="glitch-presets"><h3>Native glitch presets</h3><div class="inline">'+button('Low 5 / high 4 · current curve','glitch:5',false,!points)+button('Low 6 / high 3 · current curve','glitch:6',false,!points)+button('ECU low 5 + turbo low 6','glitch:both',false,!m||!m.curve(a,'ecu')||!m.curve(a,'turbo'))+'</div><div class="mutedline">Custom split: '+[1,2,3,4,5,6,7,8].map(n=>button(String(n)+' low / '+(9-n)+' high','glitch:'+n,false,!points)).join(' ')+'</div></div>':'')+'</div>';
  return content;}
 function partsPanel(){return '<div class="panel"><div class="section-title"><h2>Installed performance</h2><div class="inline">'+button('Max compatible parts','maxparts')+button('Unlock all parts','unlockparts')+'</div></div><div class="mutedline">'+unlocks.countUnlocked(working,slot)+' / '+unlocks.UNLOCK_COUNT+' mapped unlock bytes set. Ordering and conflicts follow the upstream part table.</div><div class="partsgrid" style="margin-top:12px">'+parts.TUNING_PERF_CATEGORIES.map(cat=>'<div class="partgroup"><h3>'+escape(cat.label)+'</h3>'+cat.indices.filter(i=>parts.PERF_PARTS[i].active).map(i=>'<label><input type="checkbox" data-part="'+i+'" '+(perf.getPerfFlag(working,slot,i)?'checked':'')+'>'+escape(parts.PERF_PARTS[i].label)+'</label>').join('')+'</div>').join('')+'</div></div><div class="panel"><div class="section-title"><h2>Unique performance</h2><div class="inline">'+button('All uniques','uniqueall')+button('Clear uniques','uniqueclear')+'</div></div><div class="partsgrid">'+parts.UNIQUE_PERF_PARTS.map(p=>'<div class="partgroup"><label><input type="checkbox" data-unique="'+p.index+'" '+(perf.getUniquePerfValue(working,slot,p.index)?'checked':'')+'>'+escape(p.label)+(p.category==='SU'?' (stock: no known effect)':'')+'</label></div>').join('')+'</div></div>'}
 function chassisPanel(){let m=safeModel(),a=setup();let out='<div class="panel"><div class="section-title"><h2>Chassis & gearing</h2>'+modes()+'</div>';if(!m)return out+'<div class="notice">Load the game database to access game-derived gear and chassis ranges.</div></div>';try{let gears=m.gearing(a)?.rows||[],scalars=m.scalarTuning(a);const fmt=v=>Number.isFinite(v)?v.toFixed(2):'—';out+='<h3>Drivetrain</h3><table class="table"><thead><tr><th>Gear</th><th>Ratio</th><th>Range</th><th>Speed</th></tr></thead><tbody>'+gears.map(r=>'<tr><td>'+escape(r.label)+'</td><td><input type="number" data-gear="'+r.param+'" min="'+r.min+'" max="'+r.max+'" step="0.005" value="'+r.ratio.toFixed(3)+'"></td><td>'+fmt(r.min)+' – '+fmt(r.max)+'</td><td>'+(r.speed==null?'—':fmt(r.speed/d.MPH_TO_KMH)+' mph')+'</td></tr>').join('')+'</tbody></table>';if(!gears.length)out+='<div class="mutedline">Install transmission upgrades to unlock gearing.</div>';for(const [category,label] of [['suspension','Suspension'],['aerodynamics','Aerodynamics'],['tires-brakes','Tires & brakes'],['nitrous','Nitrous']]){const rows=scalars.filter(r=>r.category===category);if(!rows.length)continue;out+='<h3 style="margin-top:19px">'+label+'</h3><table class="table"><thead><tr><th>Parameter</th><th>Game range</th><th>Display value</th><th>Byte</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escape(r.label)+'</td><td>'+fmt(r.displayMin)+' – '+fmt(r.displayMax)+' '+escape(r.unit)+'</td><td><input style="width:100px" type="number" data-scalar="'+r.param+'" min="'+Math.min(r.displayMin,r.displayMax)+'" max="'+Math.max(r.displayMin,r.displayMax)+'" step="any" value="'+fmt(r.displayValue)+'" '+(!r.editable?'disabled':'')+'></td><td>'+r.byte+'</td></tr>').join('')+'</tbody></table>'}return out+'</div>'}catch(e){return out+'<div class="callout">'+escape(e.message)+'</div></div>'}}
@@ -3712,7 +3815,44 @@ function replacePanel(){
  const stock=replacements.stockDonors.filter(compatible), local=owned.filter(compatible), other=externalDonors.filter(compatible);
  return '<div class="panel"><div class="section-title"><h2>Replace selected car</h2><span class="tag">Slot '+(slot+1)+'</span></div><p>Replace <strong>'+escape(nameFor(slot))+'</strong> without affecting the other garage slots or the cash balance.</p><label for="replacementChoice" class="subtle">Choose a replacement</label><div class="inline" style="margin:6px 0 13px"><select id="replacementChoice" style="flex:1;min-width:230px;max-width:100%"><option value="">Select a vehicle…</option><optgroup label="New stock car templates">'+stock.map(x=>carOption('stock:'+x.hash,x.name)).join('')+'</optgroup><optgroup label="Copy from this garage">'+local.map(x=>carOption('local:'+x.slot,donorName(x.hash)+' · slot '+(x.slot+1))).join('')+'</optgroup>'+(other.length?'<optgroup label="Copy from donor backup">'+other.map(x=>carOption('donor:'+x.id,donorName(x.hash)+' · '+x.profile+' slot '+(x.slot+1))).join('')+'</optgroup>':'')+'</select>'+button('Replace car','replacecar')+'</div><div class="notice">Stock templates reset visual customization, installed performance, uniques and all race-section tuning. Slot ownership/unlock bookkeeping stays with the slot. Garage donors copy the whole car configuration, including parts, appearance and tuning. The slot handle and lock state remain unchanged.</div></div><div class="panel"><h2>Custom-car donor backup</h2><p class="mutedline">To replace a car with a custom model, select a copy of an owned car in your garage or import another intact backup ZIP containing that car. A genuine donor avoids combining incompatible visual hashes with a new model.</p><label for="donorZip">Donor backup ZIP</label><input id="donorZip" type="file" accept=".zip"><div class="status '+(externalDonors.length?'success':'')+'">'+(externalDonors.length?escape(donorSource)+' · '+externalDonors.length+' owned templates':'No donor backup loaded')+'</div><p class="mutedline">New custom cars absent from a donor backup are not fabricated. No changes are written to the donor file.</p></div>';
 }
-function batchPanel(){return '<div class="panel"><div class="section-title"><h2>Batch operations</h2><div class="inline">'+button('Select owned','batchall')+button('Clear selection','batchnone')+'</div></div><div class="mutedline">Select occupied slots. Changes apply in one undoable operation.</div><div class="batchgrid">'+Array.from({length:l.slotCount(working)},(_,i)=>'<label><input type="checkbox" data-batch="'+i+'" '+(batch.has(i)?'checked':'')+' '+(!filled(i)?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+' '+escape(nameFor(i))+'</span></label>').join('')+'</div>'+modeControls()+'<div class="inline" style="margin-top:12px">'+button('Max compatible parts','batch:parts',false,!batch.size)+button('All uniques','batch:uniques',false,!batch.size)+button('Unlock all parts','batch:unlock',false,!batch.size)+button('Reset ECU/turbo · all modes','batch:neutral',false,!batch.size)+button('Native drag glitch · all modes','batch:nativeglitch',false,!batch.size||!glitch||!game)+'</div></div>'}
+function batchPanel(){return '<div class="panel"><div class="section-title"><h2>Batch operations</h2><div class="inline">'+button('Select owned','batchall')+button('Clear selection','batchnone')+'</div></div><div class="mutedline">Select occupied slots. Changes apply in one undoable operation.</div><div class="batchgrid">'+Array.from({length:l.slotCount(working)},(_,i)=>'<label><input type="checkbox" data-batch="'+i+'" '+(batch.has(i)?'checked':'')+' '+(!filled(i)?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+' '+escape(nameFor(i))+'</span></label>').join('')+'</div>'+modeControls()+'<div class="inline" style="margin-top:12px">'+button('Max compatible parts','batch:parts',false,!batch.size)+button('All uniques','batch:uniques',false,!batch.size)+button('Unlock all parts','batch:unlock',false,!batch.size)+button('Reset ECU/turbo · all modes','batch:neutral',false,!batch.size)+button('Native drag glitch · all modes','batch:nativeglitch',false,!batch.size||!glitch||!game)+button('Max Legal Power · all modes','batch:legalpower',false,!batch.size||glitch||!game||legalBatchRunning)+'</div><p class="mutedline">'+(glitch?'Turn off glitch mode to use Max Legal Power.':!game?'Load the matching game database to use Max Legal Power.':'Max Legal Power tunes ECU and turbo independently for every selected car and all five modes. Cars without both tuning upgrades or usable native ranges are skipped.')+'</p>'+legalBatchReport()+'</div>'}
+function legalBatchReport(){
+ if(!lastLegalBatch)return '';
+ const {applied,profiles,skipped}=lastLegalBatch;
+ return '<div class="notice" role="status"><strong>Last Max Legal Power batch:</strong> '+applied.length+' car'+(applied.length===1?'':'s')+', '+profiles+' race mode'+(profiles===1?'':'s')+' tuned. '+skipped.length+' car'+(skipped.length===1?'':'s')+' skipped.'+(skipped.length?'<ul>'+skipped.map(x=>'<li>Slot '+(x.slot+1)+' · '+escape(nameFor(x.slot))+': '+escape(x.reason)+'</li>').join('')+'</ul>':'')+'</div>';
+}
+async function runLegalBatch(){
+ if(legalBatchRunning)return;
+ if(glitch||!game)throw Error('Turn off glitch mode and load the matching game database.');
+ if(!batch.size)return;
+ const selected=[...batch].filter(filled);
+ if(!selected.length)throw Error('Select at least one owned car.');
+ if(!confirm('Apply Max Legal Power to '+selected.length+' selected cars across all five race modes? Existing ECU and turbo curves will be replaced only when both curves can be tuned legally. Ineligible cars will be skipped.'))return;
+ const source=working,db=game,dialog=$('legalBatchDialog'),progress=$('legalBatchProgress'),label=$('legalBatchLabel'),cancel=$('legalBatchCancel');
+ let cancelled=false;
+ const stop=()=>{cancelled=true;cancel.disabled=true;cancel.textContent='Cancelling…';};
+ legalBatchRunning=true;
+ cancel.disabled=false;cancel.textContent='Cancel';cancel.onclick=stop;
+ dialog.oncancel=e=>{e.preventDefault();stop();};
+ progress.max=selected.length*5;progress.value=0;
+ label.textContent='Preparing '+selected.length+' cars…';
+ try{
+   dialog.showModal();
+   const result=await c.batchMaxLegalPower(db,source,selected,async x=>{
+     progress.value=x.completed;progress.max=x.total;
+     label.textContent=x.completed+' / '+x.total+' race modes processed'+(x.slot===null?'':' · Slot '+(x.slot+1)+(x.mode===null?'':' · '+d.SETUP_NAMES[x.mode]));
+     // Allow the next frame and cancellation before starting another search.
+     await new Promise(resolve=>setTimeout(resolve,0));
+     if(cancelled)throw Error('Batch cancelled; no changes applied.');
+     if(source!==working||db!==game)throw Error('Profile or database changed; no batch changes applied.');
+   });
+   if(cancelled||source!==working||db!==game)throw Error('Batch cancelled or profile/database changed; no changes applied.');
+   lastLegalBatch=result;
+   setWorking(result.working);
+   toast('Max Legal Power: '+result.applied.length+' cars, '+result.profiles+' modes · '+result.skipped.length+' skipped.');
+ }catch(e){toast(e.message,true);}
+ finally{legalBatchRunning=false;if(dialog.open)dialog.close();render();}
+}
 function action(act){const [op,arg]=act.split(':');if(op==='tab'){tab=arg;render();return}if(op==='mode'){mode=+arg;render();return}if(op==='kind'){kind=arg;render();return}
  if(op==='money'||op==='moneymax'){const input=$('cashInput');if(op==='money'&&(!input||input.value===''))throw Error('Enter a whole dollar balance.');const amount=op==='moneymax'?l.MAX_MONEY:Number(input.value);setWorking(s.setMoney(working,amount),'Career balance updated');return}
  if(op==='complete'){if(!careerDB)throw Error('Load the matching game database.');if(!confirm('Complete all career events, photos and stages? This advances to Stage 6 and leaves cash and garage untouched.'))return;const next=career.completeCareer(working,careerDB),report=career.careerReport(next,careerDB);if(!report.completion.complete)throw Error('Career completion verification failed. No changes applied.');setWorking(next,'Career completed: 100%');return}
@@ -3721,6 +3861,13 @@ function action(act){const [op,arg]=act.split(':');if(op==='tab'){tab=arg;render
  if(op==='revert'){if(confirm('Restore this entire slot from the imported backup?')){const next=working.slice(),off=l.slotBase(slot)+l.SLOT_RECORD_REL;next.set(original.slice(off,off+l.SLOT_STRIDE),off);setWorking(next,'Slot restored')}return}
  if(op==='resetcurve'){saveSetup(c.resetCurve(setup(),kind),'Reset '+kind.toUpperCase());return}
  if(op==='glitch'){if(!glitch)throw Error('Enable native-range glitch mode first.');const m=model(),a=setup();if(!m)throw Error('Game database required.');saveSetup(arg==='both'?c.nativeGlitchBoth(m,a):c.nativeGlitchPreset(m,a,kind,Number(arg)),'Native glitch preset applied');return}
+ if(op==='preset'&&arg==='legalpower'){
+   if(glitch)throw Error('Turn off native-range glitch mode to apply the legal preset.');
+   const result=c.maxLegalPowerPreset(model(),setup());
+   const hp=result.after.peakPower*d.KW_TO_HP;
+   const gain=(result.after.peakPower-result.before.peakPower)*d.KW_TO_HP;
+   saveSetup(result.setup,'Max Legal Power: '+hp.toFixed(1)+' estimated hp (+'+gain.toFixed(1)+' vs neutral)');return
+ }
  if(op==='preset'){saveSetup(c.tunePreset(setup(),arg),'Preset applied');return}
  if(op==='copyModes'){const a=setup(),m=safeModel();if(!curveAccepted(m,a,'ecu')||!curveAccepted(m,a,'turbo'))throw Error('Tune is outside the selected native limits.');let next=working;for(let j=0;j<5;j++){const t=c.getSetup(next,slot,j);t.set(a.slice(23),23);next=c.setSetup(next,slot,j,t)}setWorking(next,'Copied ECU and turbo to all race modes');return}
  if(op==='maxparts'){setWorking(c.maxParts(working,slot),'Compatible performance flags installed');return}
@@ -3728,9 +3875,10 @@ function action(act){const [op,arg]=act.split(':');if(op==='tab'){tab=arg;render
  if(op==='uniqueall'||op==='uniqueclear'){setWorking(c.allUniques(working,slot,op==='uniqueall'),'Unique flags updated');return}
  if(op==='batchall'){batch=new Set(Array.from({length:l.slotCount(working)},(_,i)=>i).filter(filled));render();return}
  if(op==='batchnone'){batch.clear();render();return}
+ if(op==='batch'&&arg==='legalpower')return runLegalBatch();
  if(op==='batch'){if(!batch.size)return;if(arg==='nativeglitch'&&(!glitch||!game))throw Error('Enable native glitch mode and load the game database.');if(!confirm('Apply this operation to '+batch.size+' selected slots?'))return;let next=working;for(const i of batch){if(!filled(i))continue;if(arg==='parts')next=c.maxParts(next,i);else if(arg==='uniques')next=c.allUniques(next,i);else if(arg==='unlock')next=unlocks.setUnlocks(next,i,true);else for(let j=0;j<5;j++){const a=c.getSetup(next,i,j);if(arg==='nativeglitch'){const m=c.modelFor(game,next,i);if(!m)throw Error('Missing native bounds for slot '+(i+1));next=c.setSetup(next,i,j,c.nativeGlitchBoth(m,a));}else next=c.setSetup(next,i,j,c.tunePreset(a,arg));}}setWorking(next,'Batch operation applied');return}
 }
-function guarded(fn){return e=>{try{fn(e)}catch(err){toast(err.message,true);render()}}}
+function guarded(fn){return e=>{try{const result=fn(e);if(result&&typeof result.catch==='function')return result.catch(err=>{toast(err.message,true);render()});return result}catch(err){toast(err.message,true);render()}}}
 function bind(){
  $('main').querySelectorAll('[data-act]').forEach(el=>el.onclick=guarded(()=>action(el.dataset.act)));
  if($('main').querySelectorAll('[id="donorZip"]').length){$('donorZip').onchange=async()=>{try{const f=$('donorZip').files[0];if(!f)return;const a=await zip.readZip(await fileBytes(f)),found=g.findBackupProfiles(a.entries),all=[];for(const profile of found){const garage=profile.garageEntry<0?null:a.entries[profile.garageEntry].data;let data;try{data=c.verifyPair(a.entries[profile.careerEntry].data,garage)}catch(e){continue}for(const donor of replacements.garageDonors(data))all.push({...donor,id:all.length,profile:profile.name})}if(!all.length)throw Error('No verified owned donor cars found in this ZIP.');externalDonors=all;donorSource=f.name;render();toast(all.length+' donor templates loaded');}catch(e){toast(e.message,true)}}}
