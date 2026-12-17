@@ -148,46 +148,62 @@ function legalPowerConstraint(c,setup,kind){
 export function legalPowerCurve(model,setup,kind){
  return legalPowerConstraint(curveConstraints(model,setup,kind),setup,kind);
 }
+// Protect the last four bands on both curves from dropping below the
+// unchanged stock byte. This is a policy of the balanced preset, not a
+// new game limitation; ordinary manual standard tuning is unaffected.
+export function protectedUpperBands(setup){
+ return ['ecu','turbo'].every(k=>setup.slice(curveOff(k)+5,curveOff(k)+9).every(b=>b>=100));
+}
+export function balancedPowerScore(before,after){
+ return 0.5*(after.peakPower/before.peakPower+after.peakTorque/before.peakTorque);
+}
 export function maxLegalPowerPreset(model,setup){
  if(!model||setup.length!==41)throw Error('Load the matching game database and select a car.');
  const neutral=resetCurve(resetCurve(setup,'ecu'),'turbo');
  const kinds=['ecu','turbo'];
  const limits=Object.fromEntries(kinds.map(k=>[k,curveConstraints(model,neutral,k)]));
  if(kinds.some(k=>!limits[k]||!legalPowerConstraint(limits[k],neutral,k)))throw Error('Standard ECU and turbo tuning requires both tuning upgrades and valid native ranges.');
- const valid=a=>kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
+ const valid=a=>protectedUpperBands(a)&&kinds.every(k=>legalPowerConstraint(limits[k],a,k)&&legalPowerCurve(model,a,k));
  const before=model.enginePeaks(neutral);
- if(!Number.isFinite(before.peakPower)||before.peakPower<=0)throw Error('The engine power model is unavailable for this car.');
- let best=neutral,score=before.peakPower;
+ if(!Number.isFinite(before.peakPower)||before.peakPower<=0||!Number.isFinite(before.peakTorque)||before.peakTorque<=0)throw Error('The engine power model is unavailable for this car.');
+ let best=neutral,score=1,upper=0;
+ // Compare percentage gains, not raw HP vs N·m. Neither peak is allowed
+ // below neutral, so the score cannot trade one metric for a loss in the
+ // other. When scores tie, prefer more torque in the protected upper bands.
+ const upperGain=a=>kinds.reduce((sum,k)=>{
+   const off=curveOff(k),pts=limits[k].pts;
+   return sum+pts.slice(5).reduce((gain,p,i)=>gain+(a[off+5+i]===100?0:cv(p,a[off+5+i])-p.stock),0);
+ },0);
  const consider=a=>{
    if(!valid(a))return false;
-   const power=model.enginePeaks(a).peakPower;
-   if(!Number.isFinite(power)||power<=score+1e-6)return false;
-   best=a;score=power;return true;
+   const r=model.enginePeaks(a);
+   if(!Number.isFinite(r.peakPower)||!Number.isFinite(r.peakTorque)||r.peakPower<before.peakPower||r.peakTorque<before.peakTorque)return false;
+   const value=balancedPowerScore(before,r),gain=upperGain(a);
+   if(value<score-1e-9||(Math.abs(value-score)<=1e-9&&gain<=upper+1e-6))return false;
+   best=a;score=value;upper=gain;return true;
  };
- // A currently legal tune is also a possible starting point; an imported
- // glitch is ignored, rather than carried into the legal search.
+ // A current, fully legal protected tune can be retained if it already
+ // scores well. An imported glitch or depleted upper band is not inherited.
  consider(setup.slice());
- // Search both curves with the exact same rebalancing routine used by the
- // standard sliders. Search all RPM bands, not a fixed low/high split.
- // A bounded multi-pass coordinate search finds a strong legal candidate,
- // but is not an exhaustive proof of the mathematical maximum.
- for(let pass=0;pass<4;pass++){
-   const startScore=score;
+ for(let pass=0;pass<5;pass++){
+   const previous=best;
    for(const k of kinds){
      const off=curveOff(k),points=nativeCurveLimits(model,best,k);
      if(!points)continue;
-     const order=Array.from({length:9},(_,i)=>8-i);
-     for(const i of order){
+     // Start with the highest RPM bands, then look for legal donor changes
+     // in the lower five. Never request a reduction of an upper band.
+     for(const i of [8,7,6,5,0,1,2,3,4]){
        const start=best,cur=start[off+i],p=points[i];
-       const targets=new Set([p.editableMax,p.editableMin]);
-       for(const bound of [p.editableMax,p.editableMin])for(const frac of [0.25,0.5,0.75])targets.add(Math.round(cur+(bound-cur)*frac));
+       const lo=i>=5?cur:p.editableMin,hi=p.editableMax;
+       const targets=new Set([hi,lo]);
+       for(const bound of [hi,lo])for(const frac of [0.125,0.25,0.5,0.75])targets.add(Math.round(cur+(bound-cur)*frac));
        for(const wanted of targets){
-         if(wanted===cur)continue;
+         if(wanted===cur||(i>=5&&wanted<cur))continue;
          consider(standardPoint(model,start,k,i,wanted));
        }
      }
    }
-   if(score<=startScore+1e-6)break;
+   if(best===previous)break;
  }
  if(!valid(best))throw Error('Legal preset validation failed; no changes applied.');
  return {setup:best.slice(),before,after:model.enginePeaks(best)};
@@ -215,7 +231,7 @@ export async function batchMaxLegalPower(game,working,selection,onProgress=()=>{
      for(let mode=0;mode<5;mode++){
        try{
          const a=getSetup(working,slot,mode),r=maxLegalPowerPreset(model,a);
-         if(!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
+         if(!protectedUpperBands(r.setup)||!legalPowerCurve(model,r.setup,'ecu')||!legalPowerCurve(model,r.setup,'turbo'))throw Error('Final legal range check failed.');
          setups.push(r.setup);
        }catch(e){reason=d.SETUP_NAMES[mode]+': '+e.message;break;}
        completed++;

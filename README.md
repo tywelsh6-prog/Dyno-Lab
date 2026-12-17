@@ -2,7 +2,7 @@
 
 A browser-based career save editor and dyno tuning utility for Need for Speed: Underground 2, including compatible 25-slot web-mod profiles.
 
-**Version 0.4.4** · No installation or account required · All save processing happens locally on your device.
+**Version 0.4.5** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
 
@@ -16,7 +16,7 @@ A browser-based career save editor and dyno tuning utility for Need for Speed: U
 
 - Supports five native garage slots and compatible N2GA v2 25-slot saves.
 - Estimated horsepower and torque graphs; manual ECU and turbo tuning with game-derived bounds.
-- **Max Legal Power** preset for ECU and turbo: searches standard slider adjustments for the highest modeled peak horsepower found; checks individual native bounds and separate torque budgets. Requires both installed tuning upgrades and glitch mode off. For one car, apply to the selected race mode and optionally use Copy ECU + turbo to all 5 modes. In Batch Edit, select owned cars and click **Max Legal Power · all modes** to tune all five race modes independently for each eligible car. Cars missing the required upgrades or a valid model are skipped and listed; no parts are installed automatically. Progress, cancellation and one-step undo are supported. No extended raw-byte option.
+- **Max Legal Power** preset for ECU and turbo: searches standard slider adjustments to maximize the average percentage improvement in estimated peak horsepower and peak torque, with equal weighting. Neither peak may fall below the neutral tune. Both ECU and turbo bands 6–9 are protected at or above their neutral byte (100), and native bounds and separate torque budgets are enforced. High-RPM bands are considered first; bars already at their native maximum stay within that limit. If no better legal candidate is found, the neutral tune is retained. Requires both installed tuning upgrades and glitch mode off. For one car, apply to the selected race mode and optionally use Copy ECU + turbo to all 5 modes. In Batch Edit, select owned cars and click **Max Legal Power · all modes** to tune all five race modes independently for each eligible car. Cars missing the required upgrades or a valid model are skipped and listed; no parts are installed automatically. Progress, cancellation and one-step undo are supported. No extended raw-byte option.
 - Separate native-range glitch presets with adjustable low/high RPM splits.
 - Chassis and gearing controls, installed performance upgrades, unique parts, and batch edits.
 - Career completion and cash editing (up to the signed 32-bit save-field limit).
