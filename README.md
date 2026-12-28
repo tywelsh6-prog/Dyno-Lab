@@ -2,7 +2,7 @@
 
 A browser-based career save editor and dyno tuning utility for Need for Speed: Underground 2, including compatible 25-slot web-mod profiles.
 
-**Version 0.4.7** · No installation or account required · All save processing happens locally on your device.
+**Version 0.4.8** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
 
@@ -49,6 +49,7 @@ node src/test-glitch.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-batch-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-car-manager.mjs "/path/to/25-slot-backup-with-open-slots.zip" "/path/to/GLOBALB.LZC" "/path/to/five-slot-profile-with-open-slot"
+node src/test-embedded-ui.mjs "/path/to/25-slot-backup-with-open-slots.zip" "/path/to/GLOBALB.LZC" "/path/to/five-slot-profile-with-open-slot"
 ```
 
 See [DEPLOY.md](DEPLOY.md) for publishing this repository with GitHub Pages.

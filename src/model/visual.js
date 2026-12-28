@@ -1,6 +1,6 @@
 import { checkedSlotBase, dataView, PERF_OFF, VISUAL_OFF, VISUAL_COUNT } from './layout.js';
 import { getCarTypeHash } from './slots.js';
-export { VISUAL_OFF, VISUAL_COUNT } from './layout.js';
+export { VISUAL_OFF, VISUAL_COUNT };
 const NAMES = [
     'BASE',
     'FRONT_BUMPER',
