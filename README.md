@@ -2,7 +2,7 @@
 
 A browser-based career save editor and dyno tuning utility for Need for Speed: Underground 2, including compatible 25-slot web-mod profiles.
 
-**Version 0.4.6** · No installation or account required · All save processing happens locally on your device.
+**Version 0.4.7** · No installation or account required · All save processing happens locally on your device.
 
 ## Getting started
 
@@ -20,14 +20,14 @@ A browser-based career save editor and dyno tuning utility for Need for Speed: U
 - Separate native-range glitch presets with adjustable low/high RPM splits.
 - Chassis and gearing controls, installed performance upgrades, unique parts, and batch edits.
 - Career completion and cash editing (up to the signed 32-bit save-field limit).
-- Replace a car with one of 31 stock templates or an owned donor record from the current garage or a matching donor backup.
+- **Add or replace cars:** select an open slot to add a car, or an owned slot and the Replace car tab to swap it. Search the complete non-traffic vehicle catalog of the loaded GLOBALB by name or internal ID. Choose a reconstructed stock car or copy a configured car from your garage or a matching donor backup. Locked empty slots must be unlocked first. Other slots and cash remain unchanged; the existing slot handle is retained.
 - Undo, export to a separate backup, and save checksum/garage fingerprint validation.
 
-Max Legal Power is a bounded search, not an exhaustive optimum or a guarantee of an in-game dyno result. Dyno estimates use a reverse-engineered reference physics model; they are not direct game measurements. The glitch presets approximate final saved byte shapes, not the original in-game dyno sequence. Custom car replacements require genuine compatible owned donor records rather than unsafe identity-only edits. Career completion completes defined events, photographs and stages; it does not fabricate money, car ownership, collectibles, or unique rewards. Ranked profiles are not supported. Keep original backups and verify edits in-game, preferably offline. Respect the rules of any multiplayer server.
+Max Legal Power is a bounded search, not an exhaustive optimum or a guarantee of an in-game dyno result. Dyno estimates use a reverse-engineered reference physics model; they are not direct game measurements. The glitch presets approximate final saved byte shapes, not the original in-game dyno sequence. Stock cars are reconstructed with compatible stock visual and collision references from the matching loaded game database, not identity-only edits. Cars without exact stock templates may have optional visual references left unset; an unidentified initial cached float uses a stock-model top-speed estimate if no matching template or donor exists. In-game compatibility is not confirmed. For an exact existing configuration, use a verified matching donor. The latest December 27 LZC contains 92 non-traffic entries, including the internal experimental LOCK record (not a confirmed playable vehicle); traffic-only vehicles are not offered. Career completion completes defined events, photographs and stages; it does not fabricate money, car ownership, collectibles, or unique rewards. Ranked profiles are not supported. Keep original backups and verify edits in-game, preferably offline. Respect the rules of any multiplayer server.
 
 ## Privacy and compatibility
 
-The editor is a self-contained static HTML file. It does not require external dependencies, an account or uploading your saves. The optional hosted database buttons need the GitHub Pages site or another static HTTP server. Your own save, donor and database files are read locally through the browser. This edition includes two user-supplied GLOBALB files in `databases/`. Hosted database buttons download only the selected public file; no saves are uploaded. When opening the HTML directly from disk, use the local file picker. No personal saves are included. Compatibility with other mod versions is not guaranteed.
+The editor is a self-contained static HTML file. It does not require external dependencies, an account or uploading your saves. The optional hosted database buttons need the GitHub Pages site or another static HTTP server. Your own save, donor and database files are read locally through the browser. This code-only update retains the existing optional hosted database paths in `databases/`. Replace the hosted LZC with the matching new modded file if authorized, or use the local file picker. Hosted database buttons download only the selected public file; no saves are uploaded. When opening the HTML directly from disk, use the local file picker. No personal saves are included. Compatibility with other mod versions is not guaranteed.
 
 ## Development
 
@@ -48,6 +48,7 @@ node src/test-native.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-glitch.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
 node src/test-batch-legal-power.mjs "/path/to/backup.zip" "/path/to/GLOBALB.LZC"
+node src/test-car-manager.mjs "/path/to/25-slot-backup-with-open-slots.zip" "/path/to/GLOBALB.LZC" "/path/to/five-slot-profile-with-open-slot"
 ```
 
 See [DEPLOY.md](DEPLOY.md) for publishing this repository with GitHub Pages.

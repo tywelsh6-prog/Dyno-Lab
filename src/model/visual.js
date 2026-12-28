@@ -396,11 +396,18 @@ export class VisualCatalog {
     overrides;
     carNames;
     optionCache = new Map();
+    groupTypeParts = new Map();
     constructor(parts, defaults, overrides, carNames){
         this.parts = parts;
         this.defaults = defaults;
         this.overrides = overrides;
         this.carNames = carNames;
+        for(const part of parts){
+            const key=part.group+":"+part.type;
+            let list=this.groupTypeParts.get(key);
+            if(!list)this.groupTypeParts.set(key,list=[]);
+            list.push(part);
+        }
     }
     options(car, slot) {
         if (!Number.isInteger(slot) || slot < 0 || slot >= VISUAL_COUNT) throw new RangeError('Invalid visual slot.');
@@ -408,7 +415,7 @@ export class VisualCatalog {
         const key = `${car}:${slot}`, cached = this.optionCache.get(key);
         if (cached) return cached;
         const groups = this.overrides.get(`${car}:${slot}`) ?? this.defaults.slice(slot * 2, slot * 2 + 2).map((g)=>g === 0xffffffff ? car : g);
-        const parts = groups.flatMap((group)=>this.parts.filter((p)=>p.group === group && p.type === TYPES[slot] && !(UG1.has(p.group) && this.attribute(p, 'EXCLUDE_UG1')) && !(UG2.has(p.group) && this.attribute(p, 'EXCLUDE_UG2')) && !(SUV.has(p.group) && this.attribute(p, 'EXCLUDE_SUV'))));
+        const parts = groups.flatMap((group)=>(this.groupTypeParts.get(group+":"+TYPES[slot])??[]).filter((p)=> !(UG1.has(p.group) && this.attribute(p, 'EXCLUDE_UG1')) && !(UG2.has(p.group) && this.attribute(p, 'EXCLUDE_UG2')) && !(SUV.has(p.group) && this.attribute(p, 'EXCLUDE_SUV'))));
         this.optionCache.set(key, parts);
         return parts;
     }
@@ -589,6 +596,8 @@ export function parseVisualData(bytes, cars) {
     for(let off = 0; off < descriptors.length; off += 14){
         const nameOff = dd.getUint16(off + 8, true) * 4, nameEnd = strings.indexOf(0, nameOff);
         const groupOff = descriptors[off + 7] * 4, list = dd.getUint16(off + 10, true);
+        // Modded databases contain a null-part sentinel, not a visual component.
+        if (dd.getUint32(off,true)===0 && descriptors[off+4]===255) continue;
         if (nameOff >= strings.length || nameEnd < nameOff || groupOff + 4 > groups.length || descriptors[off + 4] > 68) {
             throw new Error('Invalid visual descriptor.');
         }
